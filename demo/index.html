@@ -56,6 +56,8 @@ html[lang=ar] .k,html[lang=ar] .meta p,html[lang=ar] .who,html[lang=ar] .lens{le
 .meta{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:24px;align-items:end;margin-top:14px}
 .meta p{margin:0;font-size:14px;font-weight:800;text-transform:uppercase;line-height:1.35}
 .meta p:last-child{text-align:end}
+@media(min-width:1100px){.meta{grid-template-columns:minmax(0,1fr) auto auto}.meta p:last-child{white-space:nowrap}}
+@media(max-width:1099px){.meta{grid-template-columns:minmax(0,1fr)}.meta p:last-child{white-space:nowrap;text-align:start;font-size:min(14px,calc((100vw - 140px) / 36))}}
 .sig{display:flex;align-items:baseline;gap:14px;font-weight:800;font-size:14px}
 .sig span{font-family:"Pinyon Script",cursive;font-weight:400;font-size:40px;border-bottom:1px solid var(--g);padding:0 18px;white-space:nowrap}
 .js .meta{animation:fade 1s .7s both}
