@@ -1,0 +1,20 @@
+# Dataset (download from Kaggle, never commit)
+*.zip
+train_transaction.csv
+data/
+
+# Training outputs
+M3_Results/
+*.pt
+*.npz
+
+# Python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+venv/
+.DS_Store
+
+# Assistant notes (local only)
+CLAUDE.md

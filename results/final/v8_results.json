@@ -1,0 +1,11 @@
+{
+ "source": "Kaggle notebook abdulwadodbadogaish/fraudlens-m3-all-solutions, Version 8, GPU T4 x2, 921.2 s",
+ "split": {"train": 413378, "validation": 88581, "test": 88581, "test_frauds": 3083},
+ "models": {
+  "ANN":  {"config":"ANN with embeddings, 40 epochs, weighted BCE","accuracy":0.9580,"precision":0.3862,"recall":0.3500,"f1":0.3672,"roc_auc":0.7843,"auprc":0.3221,"cm":[83783,1715,2004,1079],"params":83913,"train_s":258.53,"device":"GPU","cpu_ms":0.0988,"gpu_ms":0.3270,"size_kib":330.74,"risk":[1.54,4.97,20.77,70.18]},
+  "CNN":  {"config":"1D-CNN grouped features, 10 epochs, BCE, no dilation","accuracy":0.9599,"precision":0.4036,"recall":0.3159,"f1":0.3544,"roc_auc":0.7994,"auprc":0.3187,"cm":[84059,1439,2109,974],"params":4993,"train_s":56.92,"device":"GPU","cpu_ms":0.1188,"gpu_ms":0.3377,"size_kib":22.25,"risk":[1.54,5.36,12.85,67.77]},
+  "GRU":  {"config":"GRU + masked attention, sequence length 6, 20 epochs, BCE","accuracy":0.9585,"precision":0.3863,"recall":0.3250,"f1":0.3530,"roc_auc":0.7987,"auprc":0.3228,"cm":[83906,1592,2081,1002],"params":5154,"train_s":153.07,"device":"GPU","cpu_ms":0.2852,"gpu_ms":0.4315,"size_kib":22.88,"risk":[1.52,5.11,17.12,61.04]},
+  "AAE":  {"config":"Adversarial autoencoder (unsupervised), 20 epochs","accuracy":0.9486,"precision":0.1290,"recall":0.0827,"f1":0.1008,"roc_auc":0.6228,"auprc":0.0612,"cm":[83776,1722,2828,255],"params":3440,"train_s":158.73,"device":"CPU","cpu_ms":0.0787,"gpu_ms":0.2839,"size_kib":17.59,"risk":[2.90,4.37,6.53,16.69]},
+  "HGNN": {"config":"Paper-based HGNN (Sha et al. 2025), 10 epochs, weighted BCE","accuracy":0.9534,"precision":0.3266,"recall":0.3205,"f1":0.3235,"roc_auc":0.8222,"auprc":0.2854,"cm":[83461,2037,2095,988],"params":15745,"train_s":133.27,"device":"CPU","cpu_ms":0.7019,"gpu_ms":2.2276,"size_kib":65.22,"risk":[1.37,6.08,14.42,54.25],"threshold":0.8699}
+ }
+}

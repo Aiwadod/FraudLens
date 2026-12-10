@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FraudLens Results</title>
+<meta name="claude:search" content="Bilingual (English and Arabic) results page for FraudLens, a course project comparing five deep-learning fraud detectors (ANN, 1D-CNN, GRU with attention, adversarial autoencoder and a heterogeneous graph neural network) on the IEEE-CIS card-fraud dataset. It opens like a title slide with a halftone photo of a classical building, zooms into a banknote engraving, then reveals animated statistics, metric charts, confusion matrices, risk bands, cost and training loss as you scroll, and ends with the team and their roles. Styled like an editorial slide deck in cream paper and deep green with a lime accent.">
+<script>document.documentElement.classList.add("js")</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Hanken+Grotesk:wght@400;500;700;800&family=Pinyon+Script&family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=Aref+Ruqaa&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a final-presentation results page, calm and exact, with a little theatre
+   IDEA the team's slide deck turned into one long printed page that unfolds as you scroll
+   PICTURE the deck's own halftone building photo and banknote engraving; a zoom-lens interlude with callout squares; bars filled with banknote texture
+   COLOUR cream paper #efebdf, deep green #0f4633, lime #e4fb5e for what matters
+   TYPE Instrument Serif + Hanken Grotesk; Amiri + IBM Plex Sans Arabic in Arabic; Pinyon Script / Aref Ruqaa for signatures
+   LAYOUT slide 1 fills the first screen; cream and green bands alternate like slides; phone stacks title, picture, controls */
+:root{color-scheme:light;--paper:#efebdf;--paper2:#e4e1d3;--g:#0f4633;--g2:#2d6b51;--g3:#9fbcaa;--mute:#56745f;--line:#0f463355;--lime:#e4fb5e;--cream:#f3efe2;--disp:"Instrument Serif",Georgia,serif;--body:"Hanken Grotesk",system-ui,sans-serif;--sig:"Pinyon Script",cursive}
+html[lang=ar]{--disp:"Amiri","Instrument Serif",serif;--body:"IBM Plex Sans Arabic","Hanken Grotesk",system-ui,sans-serif;--sig:"Aref Ruqaa","Pinyon Script",serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--paper) url(assets/paper.jpg) 0 0/1200px auto repeat;color:var(--g);font:16px/1.6 var(--body);overflow-x:clip}
+.bar0{position:fixed;top:0;inset-inline-start:0;height:3px;width:0;background:var(--lime);z-index:70;box-shadow:0 0 0 1px #0f463333}
+.lang{position:fixed;top:14px;inset-inline-end:14px;z-index:65;display:flex;align-items:center;gap:2px;height:44px;padding:4px;border-radius:999px;border:1px solid var(--g);background:var(--paper);color:var(--g);cursor:pointer;box-shadow:0 2px 10px #0f463322}
+.lang span{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;font:700 17px/1 "Instrument Serif",serif;transition:background .25s,color .25s}
+.lang span:last-child{font:700 19px/1 "Amiri",serif;padding-bottom:4px}
+.lang span.cur{background:var(--g);color:var(--lime)}
+.lang:hover span:not(.cur){background:#0f463318}
+.band{padding-block:clamp(44px,6vw,88px);padding-inline:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.dark{background:var(--g) url(assets/green.jpg) 0 0/1200px auto repeat;color:var(--cream)}
+.dots{position:relative;overflow:hidden}
+.dots::after{content:"";position:absolute;inset:0 0 0 auto;width:min(46%,420px);background-image:var(--dollar);background-size:46px 56px;opacity:.5;pointer-events:none;-webkit-mask:linear-gradient(90deg,transparent,#000 70%);mask:linear-gradient(90deg,transparent,#000 70%)}
+html[dir=rtl] .dots::after{inset:0 auto 0 0;-webkit-mask:linear-gradient(270deg,transparent,#000 70%);mask:linear-gradient(270deg,transparent,#000 70%)}
+.dots>*{position:relative;z-index:1}
+.dark .sub,.dark .k{color:#b9cbbf}
+h1,h2,h3,.big{font-family:var(--disp);font-weight:400;line-height:1.05;margin:0}
+html[lang=ar] h2,html[lang=ar] h3{line-height:1.35;font-weight:700}
+h2{font-size:clamp(38px,5vw,62px);text-wrap:balance}
+h3{font-size:28px}
+.head{display:flex;justify-content:space-between;align-items:baseline;gap:8px 24px;flex-wrap:wrap}
+.tagline{font-family:var(--disp);font-size:26px;color:var(--g2)}
+.dark .tagline{color:var(--lime)}
+.sub{color:var(--mute);margin:10px 0 0;max-width:70ch}
+.k{font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+html[lang=ar] .k,html[lang=ar] .meta p,html[lang=ar] .who,html[lang=ar] .lens{letter-spacing:0}
+.rule{border-top:1px solid var(--line)}
+.dark .rule{border-color:#efebdf55}
+/* hero = slide 1 */
+.hero{height:100svh;min-height:620px;max-height:1080px;display:flex;flex-direction:column;padding-block:clamp(20px,3vw,40px) 0}
+.hero h1{font-family:"Instrument Serif",Georgia,serif;font-size:clamp(84px,15.5vw,220px);line-height:.84;text-align:center;letter-spacing:-.035em;direction:ltr;transform:translateY(calc(var(--p,0)*-50px));opacity:calc(1 - var(--p,0)*.5)}
+.hero h1 .ch{display:inline-block}
+.js .hero h1 .ch{animation:rise .9s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i)*55ms)}
+@keyframes rise{from{transform:translateY(60%) rotate(4deg);opacity:0;filter:blur(6px)}}
+.meta{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:24px;align-items:end;margin-top:14px}
+.meta p{margin:0;font-size:14px;font-weight:800;text-transform:uppercase;line-height:1.35}
+.meta p:last-child{text-align:end}
+.sig{display:flex;align-items:baseline;gap:14px;font-weight:800;font-size:14px}
+.sig span{font-family:"Pinyon Script",cursive;font-weight:400;font-size:40px;border-bottom:1px solid var(--g);padding:0 18px;white-space:nowrap}
+.js .meta{animation:fade 1s .7s both}
+@keyframes fade{from{opacity:0;transform:translateY(14px)}}
+.himg{flex:1;min-height:300px;position:relative;overflow:hidden;margin-top:22px;background:#cfdccf}
+.js .himg{animation:unveil 1.4s .45s cubic-bezier(.7,0,.2,1) both}
+@keyframes unveil{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 0 0)}}
+.himg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 20%;transform:scale(calc(1.06 + var(--p,0)*.14)) translateY(calc(var(--p,0)*40px));transform-origin:50% 0}
+/* lens interlude: a grid of zoom frames over a banknote engraving */
+.zoom{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,46%);min-height:640px;overflow:hidden}
+.zl{position:relative;z-index:3;padding:clamp(40px,5vw,72px) max(4vw,16px) clamp(32px,4vw,56px) max(5vw,16px);display:flex;flex-direction:column;gap:clamp(20px,3vw,36px)}
+.zoom .giant{font-family:"Instrument Serif",serif;font-size:clamp(96px,11vw,170px);line-height:.85;color:var(--cream);display:block;direction:ltr;text-align:start;white-space:nowrap;margin-top:8px}
+html[dir=rtl] .zoom .giant{text-align:end}
+.zl p{font-size:18px;color:#d5e0d8;margin:12px 0 0;max-width:34ch}
+.dg{width:calc(100% + max(5vw,16px));max-width:560px;aspect-ratio:4/3;margin-inline-start:calc(-1 * max(5vw,16px))}
+.ph{position:relative;z-index:1;background:url(assets/banknote.jpg) center/cover;min-height:100%}
+.lx{position:absolute;inset:0;z-index:2;pointer-events:none}
+.lx svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.lx .crop{position:absolute;z-index:2;background-image:url(assets/banknote.jpg);background-repeat:no-repeat}
+.lx .sq{position:absolute;z-index:2;background:var(--lime)}
+.lx .fr{position:absolute;z-index:3;border:1.5px solid var(--lime)}
+.lx .ln{stroke:var(--lime);stroke-width:1.2;fill:none;opacity:.85;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.4s cubic-bezier(.5,0,.2,1)}
+.lx .cell{stroke:var(--lime);stroke-width:1.2;fill:none;opacity:.85}
+.lx .box{stroke:var(--lime);stroke-width:1.5;fill:none}
+.zoom.on .ln{stroke-dashoffset:0}
+.js .lx .crop,.js .lx .sq,.js .lx .fr{transform:scale(.3);opacity:0;transition:transform .9s cubic-bezier(.2,.8,.2,1),opacity .6s;transition-delay:var(--d,0s)}
+.js .zoom.on .lx .crop,.js .zoom.on .lx .sq,.js .zoom.on .lx .fr{transform:none;opacity:1}
+.row5{display:flex;gap:clamp(18px,3vw,40px);flex-wrap:wrap}
+.row5 div{font-size:13px;font-weight:700;color:#d5e0d8}
+.row5 b{display:block;font-family:"Instrument Serif",serif;font-size:30px;font-weight:400;color:var(--cream);line-height:1}
+.cue{position:absolute;bottom:18px;left:50%;translate:-50% 0;background:var(--g);color:var(--cream);font-weight:700;font-size:14px;padding:10px 18px;border-radius:999px;white-space:nowrap;display:flex;gap:8px;align-items:center;z-index:2}
+.cue i{display:inline-block;font-style:normal;animation:bob 1.6s infinite}
+@keyframes bob{50%{transform:translateY(4px)}}
+/* scroll reveals */
+.js .rv{opacity:0;transform:translateY(34px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.js .rv.on{opacity:1;transform:none}
+.js .rv.wipe{transform:none;clip-path:inset(0 100% 0 0);transition:clip-path 1.2s cubic-bezier(.7,0,.2,1),opacity .4s}
+html[dir=rtl].js .rv.wipe{clip-path:inset(0 0 0 100%)}
+.js .rv.wipe.on{clip-path:inset(0 0 0 0)}
+/* problem */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(11em,1fr));gap:22px;margin-top:30px}
+.stat{border-top:1px solid var(--line);padding-top:10px}
+.big{font-size:clamp(50px,6vw,78px);display:block;white-space:nowrap;font-variant-numeric:tabular-nums;font-family:"Instrument Serif",serif;direction:ltr;text-align:start}
+html[dir=rtl] .big{text-align:end}
+.stat .k{display:block;margin-top:6px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,56px);margin-top:36px}
+ul.plain{margin:10px 0 0;padding-inline-start:1.1em}
+ul.plain li{margin:6px 0}
+.tl{margin-top:40px}
+.tlbar{display:flex;height:64px;margin-top:12px;border:1px solid var(--g)}
+.tlbar div{position:relative;display:flex;align-items:center;padding-inline:12px;font-weight:700;font-size:14px;white-space:nowrap;overflow:hidden}
+.tlbar div:nth-child(1){background:var(--paper2)}
+.tlbar div:nth-child(2){background:var(--g3)}
+.tlbar div:nth-child(3){background:var(--g);color:var(--lime)}
+.tlcap{display:flex;justify-content:space-between;font-size:14px;color:var(--mute);margin-top:8px;gap:12px;flex-wrap:wrap}
+.slab{background:var(--g);color:var(--cream);margin-top:34px;display:grid;grid-template-columns:minmax(0,14em) minmax(0,1fr);gap:24px;padding:clamp(22px,3vw,36px);align-items:center}
+.slab h3{color:var(--lime);font-size:32px}
+.slab p{margin:0}
+/* team = slide 2 */
+.team .thd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,4vw,64px);align-items:end;margin-bottom:clamp(32px,4vw,56px)}
+.team h2{font-size:clamp(56px,7vw,96px);line-height:.95}
+.team .tagline{display:block;margin-top:14px}
+.gl{position:relative;aspect-ratio:3/1;overflow:hidden;background:#c4d3c6}
+.gl img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(calc(1.02 + var(--q,0)*.12));transition:transform .2s linear}
+.cards{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(12px,1.4vw,20px)}
+.card{display:flex;flex-direction:column;border:1px solid #efebdf40;background:#ffffff07;transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .35s,background-color .35s}
+.card:hover{transform:translateY(-6px);border-color:var(--lime);background:#ffffff0f}
+.card .cv{position:relative;aspect-ratio:4/3;background:#9fbfa9 url(assets/banknote.jpg) no-repeat;background-blend-mode:multiply;border-bottom:1px solid #efebdf40}
+.card .n{position:absolute;inset-inline-start:0;top:0;width:58px;height:58px;display:grid;place-items:center;background:var(--lime);color:var(--g);font-family:"Instrument Serif",serif;font-size:32px;line-height:1}
+.card .lens{position:absolute;inset-inline-end:10px;bottom:10px;background:var(--g);color:var(--lime);font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:5px 9px}
+.card .cb{padding:18px 18px 18px;display:flex;flex-direction:column;gap:6px}
+.card .sol{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#b9cbbf}
+.card .who{font-family:"Instrument Serif",serif;font-size:26px;line-height:1.05;color:var(--cream)}
+.card .mdl{font-weight:700;font-size:15px}
+.card p{margin:4px 0 0;color:#c8d6cc;font-size:14px;line-height:1.5}
+.card .cf{margin-top:auto;padding:16px 18px 18px;display:flex;align-items:baseline;justify-content:space-between;gap:8px;border-top:1px dashed #efebdf40;margin-inline:0}
+.card .cf b{font-family:"Instrument Serif",serif;font-weight:400;font-size:34px;line-height:1;color:var(--lime);font-variant-numeric:tabular-nums}
+.card .cf span{font-size:11px;font-weight:800;letter-spacing:.08em;color:#b9cbbf;display:block}
+.card .cf small{font-size:12px;color:#b9cbbf;text-align:end}
+.card .cb + .cf{margin-top:auto}
+.card .cbw{flex:1;display:flex;flex-direction:column}
+@media(max-width:1180px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.card .cv{aspect-ratio:16/7}.card:last-child{grid-column:1/-1}.card:last-child .cv{aspect-ratio:4/1;background-size:150%!important}}
+@media(max-width:600px){.cards{grid-template-columns:minmax(0,1fr)}.card:last-child .cv{aspect-ratio:4/3}.team .thd{grid-template-columns:minmax(0,1fr)}}
+html[lang=ar] .card .lens,html[lang=ar] .card .sol,html[lang=ar] .card .cf span{letter-spacing:0}
+html[lang=ar] .card .who{font-family:"Amiri",serif}
+/* results */
+.chartwrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);margin-top:28px}
+.seg{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.seg button,.tabs button{font:700 15px var(--body);min-height:44px;padding:0 18px;border-radius:999px;cursor:pointer;border:1px solid currentColor;background:transparent;color:inherit;transition:background .2s,color .2s}
+.seg button[aria-pressed=true],.tabs button[aria-pressed=true]{background:var(--g);color:var(--cream);border-color:var(--g)}
+button:focus-visible{outline:3px solid var(--g2);outline-offset:2px}
+.dark button:focus-visible{outline-color:var(--lime)}
+.bars{position:relative;display:grid;gap:14px}
+.bar{display:grid;grid-template-columns:7.2em minmax(0,1fr) 4.4em;align-items:center;gap:12px}
+.bar b{font-weight:700;font-size:15px}
+.bar small{display:block;font-size:13px;color:var(--mute);font-weight:400}
+.track{position:relative;height:38px;background:#0f46330a}
+.fill{position:absolute;inset-inline-start:0;top:0;bottom:0;width:0;background:var(--g3) url(assets/banknote.jpg) center/520px;background-blend-mode:multiply;transition:width 1.1s cubic-bezier(.2,.7,.2,1);box-shadow:inset 0 0 0 1px #0f463355}
+.fill.top{background-color:var(--lime)}
+.bar.lead .track{height:50px}
+.bar.lead .v{font-size:20px}
+.bar .tag{position:absolute;inset-inline-end:10px;top:50%;translate:0 -50%;font-size:12px;font-weight:800;color:var(--g);background:var(--cream);padding:2px 8px;white-space:nowrap;z-index:1}
+.bar .v{text-align:end;font-variant-numeric:tabular-nums;font-weight:700;white-space:nowrap}
+.base{position:absolute;top:-6px;bottom:-6px;border-inline-start:2px dashed var(--g2);pointer-events:none}
+.base i{position:absolute;bottom:100%;inset-inline-start:-2px;white-space:nowrap;font-size:13px;font-style:normal;color:var(--g2);padding-bottom:4px}
+.note{font-size:15px;color:var(--mute);margin-top:22px;max-width:62ch}
+.dark .note{color:#c8d6cc}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{padding:10px;text-align:end;white-space:nowrap}
+th:first-child,td:first-child{text-align:start}
+thead th{background:var(--g);color:var(--cream);font-weight:700;font-size:14px}
+.dark thead th{background:#ffffff14}
+tbody td{border-bottom:1px solid var(--line)}
+.dark tbody td{border-color:#efebdf30}
+td.best{color:var(--g);background:var(--lime);font-weight:800}
+.scroll{overflow-x:auto}
+.insight{background:var(--g);color:var(--cream);padding:clamp(20px,3vw,32px);margin-top:22px}
+.insight h3{color:var(--lime);font-size:30px;margin-bottom:8px}
+.insight p{margin:0}
+/* inspector */
+.insp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);margin-top:26px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.cm{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1fr);gap:6px;margin-top:8px}
+.cm .h{font-size:13px;font-weight:700;color:var(--mute);align-self:end;padding:4px}
+.cm .rh{align-self:center;writing-mode:vertical-rl;transform:rotate(180deg);text-align:center}
+.cell{padding:16px;min-height:118px;display:flex;flex-direction:column;justify-content:space-between}
+.cell b{font-family:"Instrument Serif",serif;font-weight:400;font-size:clamp(34px,4vw,50px);line-height:1;font-variant-numeric:tabular-nums}
+.cell span{font-size:14px;font-weight:700}
+.c-ok{background:var(--paper2)}
+.c-tp{background:var(--g);color:var(--cream)}
+.c-tp span{color:var(--lime)}
+.c-bad{border:1px solid var(--line)}
+.cfg{font-size:15px;color:var(--mute);margin-top:14px}
+.split{height:18px;display:flex;margin-top:10px;border:1px solid var(--g)}
+.split i{display:block;height:100%;width:0;transition:width 1s cubic-bezier(.2,.7,.2,1)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;margin-top:8px}
+.legend i{display:inline-block;width:12px;height:12px;margin-inline-end:6px;vertical-align:-1px}
+.callout{background:var(--paper2);padding:20px 22px;margin-top:22px}
+.callout h3{font-size:26px;margin-bottom:6px}
+.callout p{margin:0}
+/* risk */
+.risk{display:grid;grid-template-columns:5em repeat(4,minmax(0,1fr));gap:4px;margin-top:28px}
+.risk .hd{font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#b9cbbf;padding:0 6px 6px}
+html[lang=ar] .risk .hd{letter-spacing:0}
+.risk .hd small{display:block;text-transform:none;letter-spacing:0;font-weight:500}
+.risk .m{font-weight:700;align-self:center}
+.rc{display:flex;flex-direction:column;gap:4px;padding:4px 0}
+.rc span{font-weight:700;font-variant-numeric:tabular-nums;font-size:15px;white-space:nowrap}
+.rc div{position:relative;height:44px;background:#ffffff12}
+.rc i{position:absolute;left:0;bottom:0;right:0;height:0;background:#e9f0e5;transition:height 1s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.rc.hi i{background:var(--lime)}
+/* cost and loss */
+.cols2{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);margin-top:28px}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.three .big{font-size:clamp(40px,4.4vw,60px)}
+.losses{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;margin-top:26px}
+.lc{border-top:1px solid var(--line);padding-top:8px}
+.lc .fig{position:relative;height:120px;margin-top:6px;direction:ltr}
+.lc svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.lc .ln{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.6s ease-out}
+.lc .ar{opacity:0;transition:opacity 1s .8s}
+.lc.on .ln{stroke-dashoffset:0}
+.lc.on .ar{opacity:1}
+.lc p{margin:4px 0 0;font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums}
+code{font-size:14px;overflow-wrap:anywhere;background:#0f46330f;padding:1px 5px;direction:ltr;unicode-bidi:isolate}
+a{color:inherit;text-underline-offset:3px}
+/* closing = slide 18 */
+.close{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,64px);align-items:stretch}
+.close h2{font-size:clamp(56px,7vw,100px);line-height:.95}
+.thanks{font-family:var(--sig);font-size:clamp(64px,8vw,116px);line-height:1.1;margin:10px 0 0;color:var(--g)}
+.strip{position:relative;height:220px;overflow:hidden;margin-top:14px;background:#cfdccf}
+.strip img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:30% 30%}
+.one{display:grid;grid-template-columns:5em minmax(0,1fr);gap:16px;padding:14px 0;border-top:1px solid var(--line)}
+.one b{font-family:"Instrument Serif",serif;font-size:28px;font-weight:400;line-height:1}
+.one span{font-size:15px}
+.concl{background:var(--g);color:var(--cream);padding:clamp(22px,3vw,34px);margin-top:20px}
+.concl .k{color:var(--lime)}
+.concl p{font-family:var(--disp);font-size:clamp(30px,3.6vw,46px);line-height:1.15;margin:10px 0 0}
+/* credits */
+.crew{display:grid;grid-template-columns:repeat(auto-fit,minmax(13em,1fr));gap:0 24px;margin-top:26px}
+.mem{border-top:1px solid #efebdf55;padding:16px 0}
+.mem b{display:block;font-size:17px}
+.mem span{display:block;color:#c8d6cc;font-size:15px;margin-top:4px}
+.mem.me b{color:var(--lime)}
+.disc{margin-top:30px;border:1px solid var(--lime);padding:18px 22px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:start}
+.disc .ic{width:34px;height:34px;border-radius:50%;background:var(--lime);color:var(--g);display:grid;place-items:center;font-weight:800;font-family:"Instrument Serif",serif;font-size:22px}
+.disc p{margin:0}
+.disc strong{color:var(--lime)}
+.fine{margin-top:22px;font-size:13px;color:#b9cbbf;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+@media(max-width:900px){.losses{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){.zoom{grid-template-columns:minmax(0,1fr);min-height:0}.ph{min-height:320px}.dg{max-width:none;width:calc(100% + 32px);margin-inline-start:-16px}}
+@media(max-width:760px){.chartwrap,.insp,.cols2,.slab,.team,.two,.close{grid-template-columns:minmax(0,1fr)}.meta{grid-template-columns:minmax(0,1fr);gap:12px}.meta p:last-child{text-align:start}.three{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:7px 5px}.losses{grid-template-columns:repeat(2,minmax(0,1fr))}.bar{grid-template-columns:4.6em minmax(0,1fr) 3.8em;gap:8px}.bar small{display:none}.risk{grid-template-columns:3.4em repeat(4,minmax(0,1fr))}.rc span{font-size:13px}.cell{min-height:96px;padding:12px}.sig span{font-size:32px}.row{grid-template-columns:2.4em minmax(0,1fr)}.row .num{grid-column:2;text-align:start}.tlbar div{font-size:12px;padding-inline:6px}.himg{min-height:260px}.lang{top:10px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none;clip-path:none}.himg svg,.hero h1{transform:none!important;opacity:1!important}}
+</style>
+</head>
+<body>
+<div class="bar0" id="prog"></div>
+<button class="lang" id="lang" type="button" aria-label="Switch to Arabic" dir="ltr"><span class="cur">A</span><span lang="ar">ع</span></button>
+
+<header class="band hero" id="top">
+<div class="in" style="width:100%">
+<h1 id="ttl" aria-label="Fraud Lens">Fraud Lens</h1>
+<div class="meta">
+<p data-t="meta1">Five deep-learning fraud detectors, one fair comparison</p>
+<div class="sig"><em data-t="by" style="font-style:normal">BY:</em> <span>Team FraudLens</span></div>
+<p data-t="meta2">CEAI412 Deep Learning. One problem, one dataset, five solutions.</p>
+</div>
+</div>
+<div class="himg" id="himg"><img src="assets/building.jpg" alt="" width="1600" height="678"><div class="cue"><span data-t="cue">Scroll to explore</span><i>↓</i></div></div>
+</header>
+
+<section class="zoom dark rv" id="lens" style="transform:none">
+<div class="zl">
+<div>
+<span class="k" data-t="lnK">Looking closer</span>
+<span class="giant cnt" data-v="3.5" data-d="1" data-s="%" data-p="">3.5%</span>
+<p data-t="lnP">of 590,540 card payments are fraud. Each model is a different lens for finding them.</p>
+</div>
+<div class="dg" id="dg"></div>
+<div class="row5" id="row5"></div>
+</div>
+<div class="ph" id="ph"></div>
+<div class="lx" id="lx" aria-hidden="true"></div>
+</section>
+
+<section class="band" id="problem">
+<div class="in">
+<div class="head rv"><h2 data-t="pH">The problem</h2><span class="tagline" data-t="pT">why accuracy is useless</span></div>
+<p class="sub rv" data-t="pS">IEEE-CIS (Vesta): real card-not-present e-commerce transactions.</p>
+<div class="stats" id="pstats"></div>
+<div class="two">
+<div class="rv rule" style="padding-top:14px"><span class="k" data-t="needH">What an issuer needs at authorisation</span><ul class="plain" data-t="needL"></ul></div>
+<div class="rv rule" style="padding-top:14px;--d:.12s"><span class="k" data-t="measH">So every model is measured on</span><ul class="plain" data-t="measL"></ul></div>
+</div>
+<div class="tl rv">
+<h3 data-t="tlH">One fair protocol: a time-ordered split</h3>
+<div class="tlbar rv wipe" id="tlbar"></div>
+<div class="tlcap"><span data-t="tlA">← the past</span><span data-t="tlB">the future →</span></div>
+</div>
+<div class="slab dots rv">
+<h3 data-t="whyH">Why a time split</h3>
+<p data-t="whyP"></p>
+</div>
+</div>
+</section>
+
+<section class="band dark" id="team">
+<div class="in team">
+<div class="thd">
+<div class="rv"><h2 data-t="tmH">Meet the team</h2>
+<span class="tagline" data-t="tmT">one problem, five solutions</span></div>
+<div class="gl" id="gl"><img src="assets/banknote.jpg" alt="" width="960" height="960"></div>
+</div>
+<div class="cards" id="rows"></div>
+</div>
+</section>
+
+<section class="band" id="results">
+<div class="in">
+<div class="head rv"><h2 data-t="rH">Results</h2><span class="tagline" data-t="rT">held-out test period · 88,581 transactions</span></div>
+<p class="sub rv" data-t="rS"></p>
+<div class="chartwrap">
+<div class="rv">
+<div class="seg" id="seg" role="group" aria-label="Metric"></div>
+<div class="bars" id="bars"></div>
+<p class="note" id="mnote"></p>
+</div>
+<div class="rv" style="--d:.15s">
+<div class="scroll"><table id="tbl"></table></div>
+<div class="insight dots"><h3 data-t="fH">Three models tie for first</h3><p id="lead"></p></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band" id="inspect" style="padding-top:0">
+<div class="in rule" style="padding-top:clamp(40px,5vw,72px)">
+<div class="head rv"><h2 data-t="iH">Inside one model</h2><span class="tagline" data-t="iT">what the threshold actually does</span></div>
+<div class="tabs rv" id="tabs" role="group" aria-label="Model"></div>
+<div class="insp">
+<div class="rv"><div class="cm" id="cm"></div><p class="cfg" id="cfg"></p></div>
+<div class="rv" style="--d:.12s">
+<span class="k" data-t="ofF">Of the 3,083 test frauds</span>
+<div class="split" id="split"></div>
+<div class="legend" id="splitlg"></div>
+<div class="callout" id="call"></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band dark" id="risk">
+<div class="in">
+<div class="head rv"><h2 data-t="kH">Risk bands</h2><span class="tagline" data-t="kT">from score to action</span></div>
+<p class="sub rv" data-t="kS"></p>
+<div class="risk rv" id="rk"></div>
+<p class="note rv" data-t="kN"></p>
+</div>
+</section>
+
+<section class="band" id="cost">
+<div class="in">
+<div class="head rv"><h2 data-t="cH">Computational cost</h2><span class="tagline" data-t="cT">same Kaggle T4 run</span></div>
+<p class="sub rv" data-t="cS"></p>
+<div class="cols2">
+<div class="scroll rv"><table id="ctbl"></table></div>
+<div class="three" id="cstats"></div>
+</div>
+<div class="rule rv" style="margin-top:clamp(32px,4vw,52px);padding-top:18px">
+<h3 data-t="lH">Training loss per epoch</h3>
+<p class="sub" style="margin-top:4px" data-t="lS"></p>
+<div class="losses" id="losses"></div>
+</div>
+</div>
+</section>
+
+<section class="band dark" id="hgnn">
+<div class="in">
+<div class="head rv"><h2 data-t="hH">The SOA benchmark, re-tested</h2><span class="tagline" data-t="hT">paper vs this implementation</span></div>
+<div class="cols2">
+<div class="rv"><div class="scroll"><table id="htbl"></table></div><p class="note" data-t="hN"></p></div>
+<div class="rv" style="--d:.12s"><span class="k" data-t="hEH">What the experiments showed</span><ul class="plain" data-t="hEL"></ul></div>
+</div>
+</div>
+</section>
+
+<section class="band" id="notes">
+<div class="in two" style="margin-top:0">
+<div class="rv"><h2 data-t="limH">Limitations</h2><ul class="plain" data-t="limL"></ul></div>
+<div class="rv" style="--d:.12s"><h2 data-t="repH">Reproduce it</h2><p class="sub" data-t="repS"></p>
+<p><a href="https://www.kaggle.com/code/abdulwadodbadogaish/fraudlens-m3-all-solutions">Kaggle notebook: fraudlens-m3-all-solutions</a><br>
+<a href="https://arxiv.org/abs/2504.08183">Sha et al., arXiv:2504.08183</a><br>
+<a href="https://www.kaggle.com/competitions/ieee-fraud-detection">IEEE-CIS Fraud Detection dataset</a></p>
+<p class="cfg" data-t="src"></p></div>
+</div>
+</section>
+
+<section class="band" id="end" style="padding-top:0">
+<div class="in rule close" style="padding-top:clamp(40px,5vw,72px)">
+<div class="rv">
+<h2 data-t="qH">Questions &amp; feedback</h2>
+<p class="thanks" data-t="thx">Thank you</p>
+<div class="strip rv wipe" id="strip"><img src="assets/building.jpg" alt="" width="1600" height="678"></div>
+</div>
+<div class="rv" style="--d:.12s">
+<span class="k" data-t="oneH">Each solution in one line</span>
+<div id="ones" style="margin-top:10px"></div>
+<div class="concl dots"><span class="k" data-t="conH">Our conclusion</span><p data-t="conP">Complexity did not buy accuracy.</p></div>
+</div>
+</div>
+</section>
+
+<footer class="band dark" id="credits">
+<div class="in">
+<div class="head rv"><h2 data-t="crH">The team</h2><span class="tagline">Team FraudLens</span></div>
+<div class="crew" id="crew"></div>
+<div class="disc rv"><span class="ic" aria-hidden="true">i</span><p data-t="disc"></p></div>
+<div class="fine"><span data-t="fine1">CEAI412 Deep Learning</span><span>IEEE-CIS · Kaggle</span></div>
+</div>
+</footer>
+
+<script>
+{
+const D={"split":{"train":413378,"validation":88581,"test":88581,"test_frauds":3083},"models":{
+"ANN":{"config":"ANN with embeddings, 40 epochs, weighted BCE","accuracy":0.9580,"precision":0.3862,"recall":0.3500,"f1":0.3672,"roc_auc":0.7843,"auprc":0.3221,"cm":[83783,1715,2004,1079],"params":83913,"train_s":258.53,"device":"GPU","cpu_ms":0.0988,"gpu_ms":0.3270,"size_kib":330.74,"risk":[1.54,4.97,20.77,70.18]},
+"CNN":{"config":"1D-CNN grouped features, 10 epochs, BCE, no dilation","accuracy":0.9599,"precision":0.4036,"recall":0.3159,"f1":0.3544,"roc_auc":0.7994,"auprc":0.3187,"cm":[84059,1439,2109,974],"params":4993,"train_s":56.92,"device":"GPU","cpu_ms":0.1188,"gpu_ms":0.3377,"size_kib":22.25,"risk":[1.54,5.36,12.85,67.77]},
+"GRU":{"config":"GRU + masked attention, sequence length 6, 20 epochs, BCE","accuracy":0.9585,"precision":0.3863,"recall":0.3250,"f1":0.3530,"roc_auc":0.7987,"auprc":0.3228,"cm":[83906,1592,2081,1002],"params":5154,"train_s":153.07,"device":"GPU","cpu_ms":0.2852,"gpu_ms":0.4315,"size_kib":22.88,"risk":[1.52,5.11,17.12,61.04]},
+"AAE":{"config":"Adversarial autoencoder (unsupervised), 20 epochs","accuracy":0.9486,"precision":0.1290,"recall":0.0827,"f1":0.1008,"roc_auc":0.6228,"auprc":0.0612,"cm":[83776,1722,2828,255],"params":3440,"train_s":158.73,"device":"CPU","cpu_ms":0.0787,"gpu_ms":0.2839,"size_kib":17.59,"risk":[2.90,4.37,6.53,16.69]},
+"HGNN":{"config":"Paper-based HGNN (Sha et al. 2025), 10 epochs, weighted BCE","accuracy":0.9534,"precision":0.3266,"recall":0.3205,"f1":0.3235,"roc_auc":0.8222,"auprc":0.2854,"cm":[83461,2037,2095,988],"params":15745,"train_s":133.27,"device":"CPU","cpu_ms":0.7019,"gpu_ms":2.2276,"size_kib":65.22,"risk":[1.37,6.08,14.42,54.25],"threshold":0.8699}}};
+const L={"ANN":[0.0397,0.0349,0.0318,0.0295,0.0278,0.0267,0.0259,0.0252,0.0246,0.0242,0.0237,0.0233,0.0231,0.0227,0.0225,0.0223,0.0221,0.0219,0.0217,0.0215,0.0213,0.0212,0.0211,0.0209,0.0208,0.0208,0.0206,0.0205,0.0205,0.0203,0.0202,0.0202,0.0201,0.02,0.0199,0.0198,0.0197,0.0197,0.0196,0.0196],"CNN":[0.1443,0.1278,0.1208,0.1173,0.1148,0.1126,0.1111,0.1097,0.1087,0.1076],"GRU":[0.152,0.1315,0.1266,0.1217,0.1186,0.1164,0.1147,0.1132,0.1121,0.1109,0.11,0.1091,0.1084,0.1076,0.1069,0.1063,0.1057,0.1051,0.1046,0.1042],"AAE":[0.0887,0.025,0.0207,0.0159,0.0157,0.0162,0.0157,0.0146,0.0136,0.0134,0.013,0.0121,0.0118,0.0129,0.0121,0.0115,0.0111,0.0113,0.0115,0.0113],"HGNN":[1.0533,0.959,0.9206,0.8951,0.8767,0.8587,0.8464,0.8327,0.8216,0.8087]};
+const INFO={
+ANN:{who:"Abdullah Bafageeh",en:["ANN + entity embeddings","Alone","Judges each transaction on its own features, with learned embeddings for categorical fields.","ANN with entity embeddings"],ar:["ANN مع تمثيلات الكيانات","وحدها","يحكم على كل معاملة من خصائصها وحدها، مع تمثيلات (embeddings) متعلَّمة للحقول الفئوية.","نموذج ANN مع تمثيلات الكيانات"]},
+CNN:{who:"Fahad Alharthi",en:["Grouped 1D-CNN","Short window","Convolutions over grouped features of the card's recent transactions.","Grouped 1D-CNN"],ar:["1D-CNN بخصائص مجمّعة","نافذة قصيرة","طبقات التفاف (convolution) على خصائص مجمّعة من معاملات البطاقة الأخيرة.","نموذج 1D-CNN بخصائص مجمّعة"]},
+GRU:{who:"Majed Alansari",en:["GRU + masked attention","History","A running memory of the card over its last 6 transactions, with attention over the valid steps.","GRU with masked attention"],ar:["GRU مع انتباه مقنّع","السجل","ذاكرة متجددة للبطاقة على آخر 6 معاملات، مع آلية انتباه (attention) على الخطوات الصالحة.","نموذج GRU مع انتباه مقنّع"]},
+AAE:{who:"Mohammed Bahamdien",en:["Adversarial autoencoder","Anomaly","Learns only what normal looks like and uses no fraud labels. Unusual transactions score high.","Adversarial autoencoder"],ar:["مُرمِّز ذاتي تنافسي (AAE)","الشذوذ","يتعلّم شكل المعاملات الطبيعية فقط ولا يستخدم أي تصنيفات احتيال، فتأخذ المعاملات غير المألوفة درجة عالية.","المُرمِّز الذاتي التنافسي (AAE)"]},
+HGNN:{who:"Abdulwadod Badogaish",en:["Paper-based HGNN","Graph","Links each transaction to earlier ones that share a card, an e-mail domain, an address or a product.","SOA research lead: literature review, paper-based HGNN, cross-model evaluation"],ar:["HGNN المبني على ورقة علمية","الشبكة البيانية","يربط كل معاملة بمعاملات سابقة تشترك معها في البطاقة أو نطاق البريد أو العنوان أو المنتج.","قائد بحث النموذج المرجعي (SOA): مراجعة الأدبيات، ونموذج HGNN المبني على الورقة، والتقييم المقارن بين النماذج"]}};
+const CREW=["HGNN","ANN","CNN","GRU","AAE"];
+const M=Object.keys(D.models),R=m=>D.models[m],$=id=>document.getElementById(id);
+const nf=x=>x.toLocaleString("en-US"),f4=x=>x.toFixed(4),pc=(x,d=1)=>(x*100).toFixed(d)+"%";
+const T=D.split.test,F=D.split.test_frauds,base=F/T,ALL=590540;
+const by=k=>[...M].sort((a,b)=>R(b)[k]-R(a)[k]);
+const ap=by("auprc"),top3=ap.slice(0,3),gap=R(ap[0]).auprc-R(ap[2]).auprc;
+const li=a=>a.map(x=>`<li>${x}</li>`).join("");
+
+const S={en:{
+by:"BY:",meta1:"Five deep-learning fraud detectors, one fair comparison",meta2:"CEAI412 Deep Learning. One problem, one dataset, five solutions.",cue:"Scroll to explore",
+pH:"The problem",pT:"why accuracy is useless",pS:"IEEE-CIS (Vesta): real card-not-present e-commerce transactions. Fraud is rare, so a model can look accurate while catching nothing.",
+st:["Transactions in the dataset","Are fraud","Accuracy by always saying “legitimate” (test period)","Frauds caught by that model"],
+needH:"What an issuer needs at authorisation",needL:li(["Accurate: missed fraud and false declines both cost money","Fast: the score sits on the payment path","Explainable: an analyst must be able to say why"]),
+measH:"So every model is measured on",measL:li(["AUPRC (primary metric), not accuracy","Precision, recall and F1 at a threshold chosen on validation data","Training time, parameters and latency on CPU and GPU","Risk bands an analyst could act on"]),
+tlH:"One fair protocol: a time-ordered split",tl:["Train","Validate","Test"],tlA:"← the past",tlB:"the future →",
+whyH:"Why a time split",whyP:"Fraud patterns change over time. A random split lets a model see the future during training and inflates every score. We train on the past and test only on the last 15% of transactions in time. Preprocessing is fitted on the training part only, and thresholds are chosen on validation data.",
+tmH:"Meet the team",tmT:"one problem, five solutions",sol:"Solution",bench:"SOA benchmark",params:"parameters",
+rH:"Results",rT:"held-out test period · 88,581 transactions",rS:"Each model was trained on the past and scored on the future. Pick a metric; the bars re-sort and the highest score is highlighted.",
+fH:"Three models tie for first",leader:"highest",model:"Model",noskill:"no skill",
+lead:()=>`${top3.join(", ")} finish within ${gap.toFixed(4)} AUPRC of each other (best ${f4(R(ap[0]).auprc)}, ${ap[0]}). The HGNN has the highest ROC-AUC (${f4(R("HGNN").roc_auc)}), but its precision drops among the highest-scored transactions. The CNN reaches the top group with only ${nf(R("CNN").params)} parameters.`,
+mn:{auprc:`Main metric for rare events: precision averaged over every recall level. Random ranking scores ${base.toFixed(3)}, the fraud rate.`,roc_auc:"Chance that a fraud is ranked above a legitimate transaction. It ignores the class imbalance, so it flatters weak precision.",f1:"Balance of precision and recall at the threshold chosen on validation data.",precision:"Share of alerts that are real fraud.",recall:"Share of frauds that raise an alert.",accuracy:`Shown for completeness: saying “legitimate” every time already scores ${pc(1-base)}. Bars start at 90%.`},
+iH:"Inside one model",iT:"what the threshold actually does",ofF:"Of the 3,083 test frauds",
+cmh:["Predicted legitimate","Predicted fraud","Legitimate","Fraud","correctly approved","false alarms","missed","caught"],caught:"caught",missed:"missed",kiH:"Key insight",
+ki:(p,a,ap_,c)=>`Out of every 100 alerts, about ${p} are real fraud. The model raises ${a} alerts, ${ap_} of all test transactions, and catches ${c} of the frauds.`,thr:"threshold",
+kH:"Risk bands",kT:"from score to action",kS:"Band cut-offs are the 80th, 95th and 99th percentiles of each model's validation scores, applied unchanged to the test period. Each cell shows the observed fraud rate in that band.",
+bands:[["Low","approve"],["Elevated","approve and flag"],["High","extra authentication"],["Critical","decline and investigate"]],
+kN:"These are proposed actions, tested offline only. The rates are observed frequencies, not calibrated probabilities.",
+cH:"Computational cost",cT:"same Kaggle T4 run",cS:"More parameters did not buy more accuracy. Latency is for the model alone, one transaction at a time; feature and graph preparation are not included.",
+ch:["Model","Params","Train (s)","CPU ms/tx","GPU ms/tx","Size (KiB)"],cst:["CNN parameters, in the top AUPRC group","fewer than the ANN it ties with","CNN training, the fastest supervised model"],
+lH:"Training loss per epoch",lS:"Each panel has its own scale. The losses differ by model, so compare their shapes, not their levels.",ep:"epochs",
+hH:"The SOA benchmark, re-tested",hT:"paper vs this implementation",
+ht:[["","Sha et al. (2025)","This implementation"],["Parameters","~3.9 M","15.7 K"],["Evaluation split","as described in the paper","strict time 70 / 15 / 15"],["Class imbalance","SMOTE","weighted BCE (pos weight ≈ 27)"],["ROC-AUC","0.921 (reported)","0.822 (future period)"]],
+hN:"The paper's figures come from a different protocol. They are given for context only; we did not reproduce them.",
+hEH:"What the experiments showed (development runs, seed 42)",hEL:li(["More epochs hurt: test AP fell from 0.289 at 10 epochs to 0.254 at 40.","Removing temporal decay slightly <em>improved</em> AP. We kept decay to stay close to the paper, and we report this result openly.","Leakage control: imputation, encoding and scaling are fitted on training data only, the graph never links to a later transaction, and the threshold is chosen on validation data."]),
+limH:"Limitations",limL:li(["One chronological test period, with no later period to confirm the results.","No verified customer ID, so histories and graph links use approximate card and address keys.","The models do not share identical feature sets, so this compares complete approaches, not architectures alone.","Re-running the same seed on a different GPU changed the order of the top three models, so their gaps are within run-to-run variation."]),
+repH:"Reproduce it",repS:"Open the public Kaggle notebook, attach the IEEE-CIS competition data and click Run All. A full run takes about 15 minutes on a T4 GPU.",
+src:"Every number on this page comes from <code>results/final/v8_results.json</code> (Kaggle notebook Version 8, one seeded run).",
+qH:"Questions &amp; feedback",thx:"Thank you",oneH:"Each solution in one line",conH:"Our conclusion",conP:"Complexity did not buy accuracy.",
+one:{ANN:`Best F1 (${f4(R("ANN").f1)}) and best recall (${pc(R("ANN").recall)}).`,CNN:`In the top group with only ${nf(R("CNN").params)} parameters, and the fastest to train.`,GRU:`Highest AUPRC (${f4(R("GRU").auprc)}), by a margin within run-to-run variation.`,AAE:`Uses no fraud labels, and stays far behind (AUPRC ${f4(R("AAE").auprc)}).`,HGNN:`Highest ROC-AUC (${f4(R("HGNN").roc_auc)}) with ${nf(R("HGNN").params)} parameters.`},
+crH:"The team",lnK:"Looking closer",lnP:"of 590,540 card payments are fraud. Each model is a different lens for finding them.",
+disc:"<strong>Note:</strong> this user interface is not part of the course requirements. The team built it with the help of AI, to present the project's results.",
+fine1:"CEAI412 Deep Learning"
+},ar:{
+by:"إعداد:",meta1:"خمسة نماذج تعلّم عميق لكشف الاحتيال، ومقارنة واحدة عادلة",meta2:"مقرر CEAI412 التعلّم العميق. مشكلة واحدة، وبيانات واحدة، وخمسة حلول.",cue:"مرّر للأسفل",
+pH:"المشكلة",pT:"لماذا لا تكفي الدقة",pS:"بيانات IEEE-CIS من Vesta: معاملات تجارة إلكترونية حقيقية تتم دون حضور البطاقة. الاحتيال نادر، لذلك قد يبدو النموذج دقيقاً وهو لا يكتشف شيئاً.",
+st:["معاملة في مجموعة البيانات","منها احتيال","دقة نموذج يقول «سليمة» دائماً (فترة الاختبار)","حالة احتيال يكتشفها هذا النموذج"],
+needH:"ما تحتاجه الجهة المصدرة عند التفويض",needL:li(["الدقة: الاحتيال الفائت والرفض الخاطئ كلاهما يكلّف مالاً","السرعة: الدرجة تُحسب أثناء عملية الدفع","قابلية التفسير: يجب أن يستطيع المحلل شرح السبب"]),
+measH:"لذلك يُقاس كل نموذج على",measL:li(["AUPRC (المقياس الأساسي) بدلاً من الدقة","Precision و Recall و F1 عند عتبة تُختار على بيانات التحقق","زمن التدريب وعدد المعاملات وزمن الاستدلال على CPU و GPU","مستويات خطر يمكن للمحلل أن يتصرف بناءً عليها"]),
+tlH:"بروتوكول واحد عادل: تقسيم حسب الزمن",tl:["تدريب","تحقق","اختبار"],tlA:"→ الماضي",tlB:"المستقبل ←",
+whyH:"لماذا التقسيم الزمني",whyP:"أنماط الاحتيال تتغير مع الوقت. التقسيم العشوائي يسمح للنموذج برؤية المستقبل أثناء التدريب فيضخّم كل النتائج. لذلك ندرّب على الماضي ونختبر فقط على آخر 15% من المعاملات زمنياً. وتُضبط المعالجة المسبقة على جزء التدريب وحده، وتُختار العتبات على بيانات التحقق.",
+tmH:"تعرّف على الفريق",tmT:"مشكلة واحدة، خمسة حلول",sol:"الحل",bench:"النموذج المرجعي (SOA)",params:"معامل",
+rH:"النتائج",rT:"فترة الاختبار · 88,581 معاملة",rS:"دُرّب كل نموذج على الماضي واختُبر على المستقبل. اختر المقياس، فيُعاد ترتيب الأشرطة ويُبرَز صاحب أعلى نتيجة.",
+fH:"ثلاثة نماذج متعادلة في الصدارة",leader:"الأعلى",model:"النموذج",noskill:"بلا مهارة",
+lead:()=>`النماذج ${top3.join(" و ")} متقاربة بفارق لا يتجاوز ${gap.toFixed(4)} في AUPRC (الأعلى ${f4(R(ap[0]).auprc)} لنموذج ${ap[0]}). يحقق HGNN أعلى ROC-AUC (${f4(R("HGNN").roc_auc)})، لكن الـ precision عنده تنخفض بين المعاملات الأعلى درجة. ويصل CNN إلى المجموعة الأولى بـ ${nf(R("CNN").params)} معامل فقط.`,
+mn:{auprc:`المقياس الأساسي للأحداث النادرة: متوسط الـ precision عبر كل مستويات الـ recall. الترتيب العشوائي يحقق ${base.toFixed(3)}، وهي نسبة الاحتيال.`,roc_auc:"احتمال أن تُرتَّب حالة احتيال فوق معاملة سليمة. لا يتأثر بعدم توازن الفئات، لذلك يجمّل الـ precision الضعيفة.",f1:"توازن بين الـ precision والـ recall عند العتبة المختارة على بيانات التحقق.",precision:"نسبة التنبيهات التي تكون احتيالاً فعلياً.",recall:"نسبة حالات الاحتيال التي تطلق تنبيهاً.",accuracy:`للاكتمال فقط: قول «سليمة» دائماً يحقق ${pc(1-base)}. الأشرطة تبدأ من 90%.`},
+iH:"داخل نموذج واحد",iT:"ماذا تفعل العتبة فعلياً",ofF:"من أصل 3,083 حالة احتيال في الاختبار",
+cmh:["متوقع: سليمة","متوقع: احتيال","سليمة","احتيال","موافقة صحيحة","إنذارات كاذبة","فائتة","مكتشفة"],caught:"مكتشفة",missed:"فائتة",kiH:"الفكرة الأهم",
+ki:(p,a,ap_,c)=>`من كل 100 تنبيه، حوالي ${p} احتيال حقيقي. يطلق النموذج ${a} تنبيهاً، أي ${ap_} من معاملات الاختبار، ويكتشف ${c} من حالات الاحتيال.`,thr:"العتبة",
+kH:"مستويات الخطر",kT:"من الدرجة إلى القرار",kS:"حدود المستويات هي المئين 80 و 95 و 99 لدرجات كل نموذج على بيانات التحقق، وتُطبَّق كما هي على فترة الاختبار. كل خانة تعرض نسبة الاحتيال الفعلية في ذلك المستوى.",
+bands:[["منخفض","موافقة"],["مرتفع قليلاً","موافقة مع إشارة"],["عالٍ","تحقق إضافي"],["حرج","رفض وتحقيق"]],
+kN:"هذه إجراءات مقترحة جُرّبت دون نشر فعلي. والنسب تكرارات مُلاحَظة وليست احتمالات معايَرة.",
+cH:"التكلفة الحسابية",cT:"نفس تشغيل Kaggle T4",cS:"زيادة عدد المعاملات لم تجلب دقة أعلى. زمن الاستدلال للنموذج وحده، معاملة واحدة كل مرة، دون تجهيز الخصائص أو الشبكة البيانية.",
+ch:["النموذج","المعاملات","التدريب (ث)","CPU ms/معاملة","GPU ms/معاملة","الحجم (KiB)"],cst:["معامل في CNN، ضمن المجموعة الأولى في AUPRC","أقل من ANN الذي يتعادل معه","زمن تدريب CNN، الأسرع بين النماذج المُشرَفة"],
+lH:"خسارة التدريب لكل حقبة",lS:"لكل لوحة مقياسها الخاص. دوال الخسارة تختلف بين النماذج، فقارن الشكل لا المستوى.",ep:"حقبة",
+hH:"النموذج المرجعي بعد إعادة اختباره",hT:"الورقة مقابل تطبيقنا",
+ht:[["","Sha et al. (2025)","تطبيقنا"],["عدد المعاملات","~3.9 M","15.7 K"],["تقسيم التقييم","كما في الورقة","زمني صارم 70 / 15 / 15"],["عدم توازن الفئات","SMOTE","weighted BCE (pos weight ≈ 27)"],["ROC-AUC","0.921 (منشور)","0.822 (فترة مستقبلية)"]],
+hN:"أرقام الورقة جاءت من بروتوكول مختلف، ونعرضها للسياق فقط؛ لم نُعِد إنتاجها.",
+hEH:"ما أظهرته التجارب (تشغيلات تطوير، seed 42)",hEL:li(["زيادة الحقب أضرّت: انخفض AP على الاختبار من 0.289 عند 10 حقب إلى 0.254 عند 40.","إزالة التضاؤل الزمني (temporal decay) <em>حسّنت</em> AP قليلاً. أبقيناه لنبقى قريبين من الورقة، ونذكر هذه النتيجة بوضوح.","منع التسرب: التعويض والترميز والتحجيم تُضبط على بيانات التدريب فقط، والشبكة لا تربط أبداً بمعاملة لاحقة، والعتبة تُختار على بيانات التحقق."]),
+limH:"القيود",limL:li(["فترة اختبار زمنية واحدة، دون فترة لاحقة تؤكد النتائج.","لا يوجد معرّف عميل موثّق، لذلك تعتمد السجلات وروابط الشبكة على مفاتيح تقريبية للبطاقة والعنوان.","النماذج لا تستخدم نفس الخصائص تماماً، فالمقارنة بين حلول كاملة لا بين معماريات فقط.","إعادة نفس الـ seed على GPU مختلف غيّرت ترتيب أفضل ثلاثة نماذج، فالفروق بينها ضمن تباين التشغيل."]),
+repH:"أعد التشغيل",repS:"افتح دفتر Kaggle العام، وأرفق بيانات مسابقة IEEE-CIS، ثم اضغط Run All. يستغرق التشغيل الكامل نحو 15 دقيقة على T4 GPU.",
+src:"كل رقم في هذه الصفحة مصدره <code>results/final/v8_results.json</code> (دفتر Kaggle الإصدار 8، تشغيل واحد بـ seed ثابت).",
+qH:"أسئلة وملاحظات",thx:"شكراً لكم",oneH:"كل حل في سطر واحد",conH:"خلاصتنا",conP:"زيادة التعقيد لم تشترِ دقة أعلى.",
+one:{ANN:`أعلى F1 (${f4(R("ANN").f1)}) وأعلى recall (${pc(R("ANN").recall)}).`,CNN:`ضمن المجموعة الأولى بـ ${nf(R("CNN").params)} معامل فقط، والأسرع تدريباً.`,GRU:`أعلى AUPRC (${f4(R("GRU").auprc)})، بفارق ضمن تباين التشغيل.`,AAE:`لا يستخدم تصنيفات احتيال، ويبقى متأخراً كثيراً (AUPRC ${f4(R("AAE").auprc)}).`,HGNN:`أعلى ROC-AUC (${f4(R("HGNN").roc_auc)}) بـ ${nf(R("HGNN").params)} معامل.`},
+crH:"الفريق",
+disc:"<strong>تنبيه:</strong> واجهة المستخدم هذه ليست من متطلبات المقرر، وقد صمّمها الفريق باستخدام الذكاء الاصطناعي لغرض عرض نتائج المشروع.",
+fine1:"مقرر CEAI412 التعلّم العميق",lnK:"نظرة أقرب",lnP:"من 590,540 عملية دفع بالبطاقة هي احتيال. كل نموذج عدسة مختلفة للعثور عليها."}};
+
+let lang="en";
+try{lang=location.hash==="#ar"?"ar":location.hash==="#en"?"en":(localStorage.getItem("fl-lang")||"en")}catch(e){}
+const t=k=>S[lang][k]??S.en[k];
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const seen=new Set();
+
+/* ---------- static, built once ---------- */
+$("ttl").innerHTML=[..."Fraud Lens"].map((c,i)=>c===" "?" ":`<span class="ch" style="--i:${i}" aria-hidden="true">${c}</span>`).join("");
+/* dot-matrix dollar sign, like LED signage */
+{const G=["..#..",".####","#.#..",".###.","..#.#","####.","..#.."];let c="";G.forEach((r,y)=>[...r].forEach((ch,x)=>{if(ch==="#")c+=`<circle cx='${8+x*5}' cy='${8+y*5}' r='1.7'/>`}));
+document.documentElement.style.setProperty("--dollar",`url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='46' height='56'><g fill='#e4fb5e' transform='rotate(-14 23 28)'>${c}</g></svg>`)}")`)}
+/* lens: every frame snaps to one square unit u, like the reference collage */
+function lens(){
+ const sec=$("lens"),lx=$("lx"),sr=sec.getBoundingClientRect(),rel=e=>{const r=e.getBoundingClientRect();return{x:r.left-sr.left,y:r.top-sr.top,w:r.width,h:r.height}};
+ const P=rel($("ph")),G=rel($("dg"));if(!P.w||!G.w)return;
+ const rtl=document.documentElement.dir==="rtl",stacked=P.y>G.y+G.h/2,u=G.w/4,f=n=>n.toFixed(1);
+ const ox=rtl?G.x+G.w-u:G.x+u,oy=G.y,X=v=>rtl?ox-v*u:ox+v*u,Y=v=>oy+v*u;
+ const R=(x0,y0,x1,y1)=>({x:Math.min(X(x0),X(x1)),y:Y(y0),w:Math.abs(x1-x0)*u,h:(y1-y0)*u});
+ const pt=(x,y)=>`${f(X(x))} ${f(Y(y))}`,L=(a,b)=>`<path class="ln" pathLength="1" d="M${pt(...a)}L${pt(...b)}"/>`;
+ const rect=r=>`<rect class="cell" x="${f(r.x)}" y="${f(r.y)}" width="${f(r.w)}" height="${f(r.h)}"/>`;
+ /* photo extent in units, measured away from the grid */
+ const pin=((rtl?ox-(P.x+P.w):P.x-ox)/u),pout=((rtl?ox-P.x:P.x+P.w-ox)/u);
+ let sx=Math.max(3.4,pin+.55),rr=sx+1.75;if(rr>pout-.2){rr=pout-.2;sx=rr-1.75}
+ const ext=!stacked&&sx>pin;
+ let svg=rect(R(0,0,1,1))+rect(R(1,0,2,1))+rect(R(2,2,3,3))+L([2,0],[2,3])+L([0,1],[ext?rr:3,1]);
+ if(ext)svg+=L([2,3],[rr,3])+L([rr,1],[rr,3]);
+ svg+=L([0,0],[1.67,.33])+L([0,0],[1.67,.67])+L([0,0],[2,2])+L([0,0],[1,3]);
+ const big=ext?R(sx,1,sx+1,2):null;
+ if(ext)svg+=L([2.58,2.42],[sx,1])+L([2.58,2.58],[sx+1,2]);
+ const crop=(r,d,sz,px,py)=>`<div class="crop" style="--d:${d}s;left:${f(r.x)}px;top:${f(r.y)}px;width:${f(r.w)}px;height:${f(r.h)}px;background-size:${f(sz*u)}px;background-position:${px}% ${py}%"></div>`;
+ const sq=(r,d)=>`<div class="sq" style="--d:${d}s;left:${f(r.x)}px;top:${f(r.y)}px;width:${f(r.w)}px;height:${f(r.h)}px"></div>`;
+ lx.innerHTML=`<svg>${svg}</svg>`+crop(R(-1,1,0,2),.2,3.2,18,62)+crop(R(1,2,2,3),.35,4.5,70,30)+crop(R(1.33,.33,1.67,.67),.5,3,40,80)
+  +sq(R(-.6,.43,-.45,.58),.6)+sq(R(2.42,2.42,2.58,2.58),.7)+(big?sq(big,.85):"");
+}
+const lro=new ResizeObserver(()=>lens());lro.observe($("lens"));
+const cnt=(v,d,suf,pre="")=>`<span class="big cnt" data-v="${v}" data-d="${d}" data-s="${suf}" data-p="${pre}">${pre}${d?v.toFixed(d):nf(v)}${suf}</span>`;
+const PST=[[ALL,0,""],[3.5,1,"%"],[(1-base)*100,1,"%"],[0,0,""]];
+$("pstats").innerHTML=PST.map((s,i)=>`<div class="stat rv" style="--d:${i*.1}s">${cnt(...s)}<span class="k" data-st="${i}"></span></div>`).join("");
+const ratio=R("ANN").params/R("CNN").params;
+$("cstats").innerHTML=[[R("CNN").params,0,""],[Math.round(ratio),0,"×","~"],[Math.round(R("CNN").train_s),0," s"]].map((s,i)=>`<div class="stat rv" style="--d:${i*.1}s">${cnt(...s)}<span class="k" data-cs="${i}"></span></div>`).join("");
+
+function countUp(el){
+ const v=+el.dataset.v,d=+el.dataset.d,s=el.dataset.s,p=el.dataset.p,fmt=x=>p+(d?x.toFixed(d):nf(Math.round(x)))+s;
+ if(reduce||v===0){el.textContent=fmt(v);return}
+ const t0=performance.now(),dur=1600;
+ const step=now=>{const k=Math.min(1,(now-t0)/dur),e=1-(1-k)**4;el.textContent=fmt(v*e);if(k<1)requestAnimationFrame(step)};
+ requestAnimationFrame(step);
+}
+
+/* ---------- language-dependent ---------- */
+const MET=[["auprc","AUPRC",f4],["roc_auc","ROC-AUC",f4],["f1","F1",f4],["precision","Precision",x=>pc(x)],["recall","Recall",x=>pc(x)],["accuracy","Accuracy",x=>pc(x)]];
+let cur="auprc",sel="HGNN",io=null;
+/* each model's bar gets its own tint, its own patch of the engraving and its own grain */
+const BT={ANN:["#b7cf9f","8% 20%","460px"],CNN:["#8fb7a6","90% 70%","380px"],GRU:["#cddc8c","40% 90%","560px"],AAE:["#d3c9a6","70% 10%","300px"],HGNN:["#86aab8","20% 60%","640px"]};
+const growBars=()=>document.querySelectorAll("#bars .fill").forEach((e,i)=>{e.style.transitionDelay=i*.07+"s";e.style.width=e.dataset.w+"%"});
+function drawBars(){
+ const [k,,fm]=MET.find(m=>m[0]===cur),max=Math.max(...M.map(m=>R(m)[k])),lo=k==="accuracy"?.9:0,sc=v=>Math.max(0,(v-lo)/(max-lo))*100;
+ $("bars").style.paddingTop=k==="auprc"?"24px":"0";
+ $("bars").innerHTML=by(k).map((m,i)=>`<div class="bar${i===0?" lead":""}"><div><b>${m}</b><small>${INFO[m].who.split(" ")[0]}</small></div><div class="track"><div class="fill${i===0?" top":""}" data-w="${sc(R(m)[k])}" style="${i===0?"":`background-color:${BT[m][0]};`}background-position:${BT[m][1]};background-size:${BT[m][2]}"></div>${i===0?`<span class="tag">${t("leader")}</span>`:""}${k==="auprc"&&i===0?`<div class="base" style="inset-inline-start:${sc(base)}%"><i>${t("noskill")} ${base.toFixed(3)}</i></div>`:""}</div><span class="v">${fm(R(m)[k])}</span></div>`).join("");
+ if(seen.has("bars"))requestAnimationFrame(()=>requestAnimationFrame(growBars));
+ $("mnote").textContent=t("mn")[k];
+ document.querySelectorAll("#seg button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.k===cur));
+}
+function drawModel(){
+ const r=R(sel),[tn,fp,fn,tp]=r.cm,a=tp+fp,h=t("cmh");
+ $("cm").innerHTML=`<div></div><div class="h">${h[0]}</div><div class="h">${h[1]}</div><div class="h rh">${h[2]}</div><div class="cell c-ok"><b>${nf(tn)}</b><span>${h[4]}</span></div><div class="cell c-bad"><b>${nf(fp)}</b><span>${h[5]}</span></div><div class="h rh">${h[3]}</div><div class="cell c-bad"><b>${nf(fn)}</b><span>${h[6]}</span></div><div class="cell c-tp"><b>${nf(tp)}</b><span>${h[7]}</span></div>`;
+ $("cfg").textContent=`${INFO[sel][lang][0]} · ${INFO[sel].who} · ${r.config}`+(r.threshold?` · ${t("thr")} ${r.threshold}`:"");
+ $("split").innerHTML=`<i data-w="${tp/F*100}" style="background:var(--g)"></i>`;
+ if(seen.has("split"))requestAnimationFrame(()=>requestAnimationFrame(()=>{const i=$("split").firstChild;i.style.width=i.dataset.w+"%"}));
+ $("splitlg").innerHTML=`<span><i style="background:var(--g)"></i>${nf(tp)} ${t("caught")} (${pc(tp/F)})</span><span><i style="border:1px solid var(--g)"></i>${nf(fn)} ${t("missed")}</span>`;
+ $("call").innerHTML=`<h3>${t("kiH")}</h3><p>${t("ki")(Math.round(tp/a*100),nf(a),pc(a/T),pc(tp/F))}</p>`;
+ document.querySelectorAll("#tabs button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.m===sel));
+}
+const rmax=Math.max(...M.flatMap(m=>R(m).risk));
+function drawRisk(){
+ const on=seen.has("risk");
+ $("rk").innerHTML=`<div></div>`+t("bands").map(([b,a])=>`<div class="hd">${b}<small>${a}</small></div>`).join("")+M.map((m,r)=>`<div class="m">${m}</div>`+R(m).risk.map((v,j)=>`<div class="rc${j===3?" hi":""}"><span>${v.toFixed(2)}%</span><div><i style="--d:${((r*4+j)*.04).toFixed(2)}s;height:${on?v/rmax*100:0}%" data-h="${v/rmax*100}"></i></div></div>`).join("")).join("");
+}
+let ro=null;
+function drawLoss(s){
+ const v=L[s.dataset.m],W=s.clientWidth,H=s.clientHeight,p=6,lo=Math.min(...v),hi=Math.max(...v);
+ if(!W)return;
+ const x=i=>p+i/(v.length-1)*(W-2*p),y=q=>p+(hi-q)/(hi-lo||1)*(H-2*p),pts=v.map((q,i)=>x(i).toFixed(1)+","+y(q).toFixed(1)).join(" ");
+ s.innerHTML=`<polygon class="ar" points="${x(0)},${H} ${pts} ${x(v.length-1)},${H}" fill="#0f463314"/><polyline class="ln" pathLength="1" points="${pts}" fill="none" stroke="#0f4633" stroke-width="2"/><circle class="ar" cx="${x(v.length-1)}" cy="${y(v[v.length-1])}" r="4" fill="#e4fb5e" stroke="#0f4633" stroke-width="1.5"/>`;
+}
+function drawLosses(){
+ if(ro)ro.disconnect();
+ $("losses").innerHTML=M.map(m=>`<div class="lc${seen.has("loss")?" on":""}"><b>${m}</b><div class="fig"><svg data-m="${m}" aria-label="${m}"></svg></div><p>${L[m].length} ${t("ep")} · ${L[m][0]} → ${L[m][L[m].length-1]}</p></div>`).join("");
+ ro=new ResizeObserver(es=>es.forEach(e=>drawLoss(e.target)));
+ document.querySelectorAll("#losses svg").forEach(s=>ro.observe(s));
+}
+function render(){
+ const H=document.documentElement;H.lang=lang;H.dir=lang==="ar"?"rtl":"ltr";
+ document.querySelectorAll("[data-t]").forEach(e=>{const v=t(e.dataset.t);if(typeof v==="string")e.innerHTML=v});
+ document.querySelectorAll("[data-st]").forEach(e=>e.textContent=t("st")[+e.dataset.st]);
+ document.querySelectorAll("[data-cs]").forEach(e=>e.textContent=t("cst")[+e.dataset.cs]);
+ {const sp=$("lang").children;sp[0].classList.toggle("cur",lang==="en");sp[1].classList.toggle("cur",lang==="ar");$("lang").setAttribute("aria-label",lang==="en"?"التبديل إلى العربية · Switch to Arabic":"Switch to English · التبديل إلى الإنجليزية")}
+ const tl=t("tl"),sp=[D.split.train,D.split.validation,D.split.test];
+ $("tlbar").innerHTML=sp.map((n,i)=>`<div style="width:${n/ALL*100}%">${tl[i]} · ${Math.round(n/ALL*100)}%<span style="font-weight:500;margin-inline-start:8px;opacity:.8">${nf(n)}</span></div>`).join("");
+ const CP=["12% 18%","78% 30%","35% 85%","90% 88%","55% 50%"];
+ $("rows").innerHTML=M.map((m,i)=>{const I=INFO[m][lang];return `<article class="card rv${seen.has("rows")?" on":""}" style="--d:${(i*.08).toFixed(2)}s"><div class="cv" style="background-position:${CP[i]};background-size:${260+i*70}%"><span class="lens">${I[1]}</span></div><div class="cbw"><div class="cb"><span class="sol">${m}</span><div class="who">${INFO[m].who}</div><div class="mdl">${I[0]}</div><p>${I[2]}</p></div><div class="cf"><div><span>AUPRC</span><b>${f4(R(m).auprc)}</b></div><small>${nf(R(m).params)}<br>${t("params")}</small></div></div></article>`}).join("");
+ $("crew").innerHTML=CREW.map((m,i)=>`<div class="mem rv${seen.has("crew")?" on":""}" style="--d:${(i*.08).toFixed(2)}s"><b>${INFO[m].who}</b><span>${INFO[m][lang][3]}</span></div>`).join("");
+ $("seg").innerHTML=MET.map(m=>`<button type="button" data-k="${m[0]}" aria-pressed="false">${m[1]}</button>`).join("");
+ const best=k=>Math.max(...M.map(m=>R(m)[k]));
+ $("tbl").innerHTML=`<thead><tr><th>${t("model")}</th><th>AUPRC</th><th>ROC-AUC</th><th>F1</th><th>Prec.</th><th>Recall</th></tr></thead><tbody>`+M.map(m=>`<tr><td><b>${m}</b></td>`+["auprc","roc_auc","f1","precision","recall"].map(k=>`<td class="${R(m)[k]===best(k)?"best":""}">${f4(R(m)[k])}</td>`).join("")+"</tr>").join("")+"</tbody>";
+ $("lead").textContent=t("lead")();
+ $("tabs").innerHTML=M.map(m=>`<button type="button" data-m="${m}" aria-pressed="false">${m}</button>`).join("");
+ $("ctbl").innerHTML=`<thead><tr>${t("ch").map(c=>`<th>${c}</th>`).join("")}</tr></thead><tbody>`+M.map(m=>{const r=R(m);return `<tr><td><b>${m}</b></td><td>${nf(r.params)}</td><td>${r.train_s.toFixed(1)}</td><td>${r.cpu_ms.toFixed(3)}</td><td>${r.gpu_ms.toFixed(3)}</td><td>${r.size_kib.toFixed(1)}</td></tr>`}).join("")+"</tbody>";
+ const ht=t("ht");
+ $("htbl").innerHTML=`<thead><tr>${ht[0].map(c=>`<th>${c}</th>`).join("")}</tr></thead><tbody>`+ht.slice(1).map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join("")}</tr>`).join("")+"</tbody>";
+ $("row5").innerHTML=M.map((m,i)=>`<div><b>0${i+1}</b>${m}</div>`).join("");
+ lens();
+ $("ones").innerHTML=M.map(m=>`<div class="one"><b>${m}</b><span>${t("one")[m]}</span></div>`).join("");
+ drawBars();drawModel();drawRisk();drawLosses();
+ if(io)document.querySelectorAll("#rows .rv:not(.on),#crew .rv:not(.on)").forEach(e=>io.observe(e));
+}
+
+/* ---------- motion ---------- */
+const fire=el=>{
+ el.classList.add("on");
+ el.querySelectorAll(".cnt").forEach(countUp);
+ if(el.querySelector("#bars")){seen.add("bars");growBars()}
+ if(el.querySelector("#split")){seen.add("split");const i=$("split").firstChild;if(i)i.style.width=i.dataset.w+"%"}
+ if(el.id==="rk"){seen.add("risk");el.querySelectorAll("i").forEach(i=>i.style.height=i.dataset.h+"%")}
+ if(el.querySelector("#losses")){seen.add("loss");el.querySelectorAll(".lc").forEach(c=>c.classList.add("on"))}
+ if(el.classList.contains("card"))seen.add("rows");
+ if(el.classList.contains("mem"))seen.add("crew");
+};
+const useIO="IntersectionObserver" in window&&!reduce;
+if(useIO){
+ io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){fire(e.target);io.unobserve(e.target)}}),{threshold:.12,rootMargin:"0px 0px -6% 0px"});
+}
+render();
+if(useIO){
+ document.querySelectorAll(".cnt").forEach(el=>el.textContent=el.dataset.p+(+el.dataset.d?(0).toFixed(+el.dataset.d):"0")+el.dataset.s);
+ document.querySelectorAll(".rv:not(.on)").forEach(e=>io.observe(e));
+}else{seen.add("rows");seen.add("crew");document.querySelectorAll(".rv").forEach(fire)}
+
+$("seg").addEventListener("click",e=>{const b=e.target.closest("button");if(b){cur=b.dataset.k;drawBars()}});
+$("tabs").addEventListener("click",e=>{const b=e.target.closest("button");if(b){sel=b.dataset.m;drawModel()}});
+$("lang").addEventListener("click",()=>{lang=lang==="en"?"ar":"en";try{localStorage.setItem("fl-lang",lang)}catch(e){}render()});
+
+const hero=$("top"),prog=$("prog");let tick=false;
+const gl=$("gl");const onScroll=()=>{tick=false;const y=scrollY,h=innerHeight;{const r=gl.getBoundingClientRect();gl.style.setProperty("--q",Math.max(0,Math.min(1,1-(r.bottom)/(h+r.height))).toFixed(3))}hero.style.setProperty("--p",Math.min(1,y/h).toFixed(3));prog.style.width=(y/Math.max(1,document.documentElement.scrollHeight-h)*100)+"%"};
+addEventListener("scroll",()=>{if(!tick){tick=true;requestAnimationFrame(onScroll)}},{passive:true});
+onScroll();
+}
+</script>
+</body>
+</html>
