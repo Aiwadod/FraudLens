@@ -22,10 +22,11 @@ html[lang=ar]{--disp:"Amiri","Instrument Serif",serif;--body:"IBM Plex Sans Arab
 html{scroll-padding-top:64px}
 body{margin:0;background:var(--paper) url(assets/paper.jpg) 0 0/1200px auto repeat;color:var(--g);font:16px/1.6 var(--body);overflow-x:clip}
 .bar0{position:fixed;top:0;inset-inline-start:0;height:3px;width:0;background:var(--lime);z-index:70;box-shadow:0 0 0 1px #0f463333}
-.lang{position:fixed;top:14px;inset-inline-end:14px;z-index:65;display:flex;align-items:center;gap:2px;height:44px;padding:4px;border-radius:999px;border:1px solid var(--g);background:var(--paper);color:var(--g);cursor:pointer;box-shadow:0 2px 10px #0f463322}
+.lang{position:relative;z-index:1;display:flex;align-items:center;gap:2px;height:44px;padding:4px;border-radius:999px;border:1px solid var(--g);background:var(--paper);color:var(--g);cursor:pointer;box-shadow:0 2px 10px #0f463322}
 .lang span{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;font:700 17px/1 "Instrument Serif",serif;transition:background .25s,color .25s}
 .lang span:last-child{font:700 19px/1 "Amiri",serif;padding-bottom:4px}
 .lang span.cur{background:var(--g);color:var(--lime)}
+.lang-foot{margin-top:22px;width:max-content}
 .lang:hover span:not(.cur){background:#0f463318}
 .band{padding-block:clamp(44px,6vw,88px);padding-inline:max(5vw,16px)}
 .in{max-width:1240px;margin:0 auto}
@@ -56,8 +57,9 @@ html[lang=ar] .k,html[lang=ar] .meta p,html[lang=ar] .who,html[lang=ar] .lens{le
 .meta{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:24px;align-items:end;margin-top:14px}
 .meta p{margin:0;font-size:14px;font-weight:800;text-transform:uppercase;line-height:1.35}
 .meta p:last-child{text-align:end}
-@media(min-width:1100px){.meta{grid-template-columns:minmax(0,1fr) auto auto}.meta p:last-child{white-space:nowrap}}
-@media(max-width:1099px){.meta{grid-template-columns:minmax(0,1fr)}.meta p:last-child{white-space:nowrap;text-align:start;font-size:min(14px,calc((100vw - 140px) / 36))}}
+@media(min-width:1300px){.meta{grid-template-columns:auto auto auto;justify-content:space-between}.meta p{white-space:nowrap;font-size:min(14px,calc((100vw - 540px) / 65))}}
+@media(max-width:1299px){.meta{grid-template-columns:minmax(0,1fr);gap:12px}.meta p,.meta p:last-child{text-align:start;font-size:13px}}
+@media(max-width:760px){.meta .sig{gap:10px;font-size:11px;letter-spacing:.12em}.meta .sig em{opacity:.75}.meta .sig span{font-size:30px;padding:0 6px 4px 0;letter-spacing:0}}
 .sig{display:flex;align-items:baseline;gap:14px;font-weight:800;font-size:14px}
 .sig span{font-family:"Pinyon Script",cursive;font-weight:400;font-size:40px;border-bottom:1px solid var(--g);padding:0 18px;white-space:nowrap}
 .js .meta{animation:fade 1s .7s both}
@@ -256,7 +258,6 @@ a{color:inherit;text-underline-offset:3px}
 </head>
 <body>
 <div class="bar0" id="prog"></div>
-<button class="lang" id="lang" type="button" aria-label="Switch to Arabic" dir="ltr"><span class="cur">A</span><span lang="ar">ع</span></button>
 
 <header class="band hero" id="top">
 <div class="in" style="width:100%">
@@ -417,6 +418,7 @@ a{color:inherit;text-underline-offset:3px}
 <div class="crew" id="crew"></div>
 <div class="disc rv"><span class="ic" aria-hidden="true">i</span><p data-t="disc"></p></div>
 <div class="fine"><span data-t="fine1">CEAI412 Deep Learning</span><span>IEEE-CIS · Kaggle</span></div>
+<button class="lang lang-foot" id="lang" type="button" aria-label="Switch to Arabic" dir="ltr"><span class="cur">A</span><span lang="ar">ع</span></button>
 </div>
 </footer>
 
@@ -622,7 +624,7 @@ function render(){
  $("ctbl").innerHTML=`<thead><tr>${t("ch").map(c=>`<th>${c}</th>`).join("")}</tr></thead><tbody>`+M.map(m=>{const r=R(m);return `<tr><td><b>${m}</b></td><td>${nf(r.params)}</td><td>${r.train_s.toFixed(1)}</td><td>${r.cpu_ms.toFixed(3)}</td><td>${r.gpu_ms.toFixed(3)}</td><td>${r.size_kib.toFixed(1)}</td></tr>`}).join("")+"</tbody>";
  const ht=t("ht");
  $("htbl").innerHTML=`<thead><tr>${ht[0].map(c=>`<th>${c}</th>`).join("")}</tr></thead><tbody>`+ht.slice(1).map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join("")}</tr>`).join("")+"</tbody>";
- $("row5").innerHTML=M.map((m,i)=>`<div><b>0${i+1}</b>${m}</div>`).join("");
+ $("row5").innerHTML=M.map(m=>`<div><b>${m}</b></div>`).join("");
  lens();
  $("ones").innerHTML=M.map(m=>`<div class="one"><b>${m}</b><span>${t("one")[m]}</span></div>`).join("");
  drawBars();drawModel();drawRisk();drawLosses();
