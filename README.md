@@ -164,7 +164,7 @@ FraudLens/
 | Majed Alansari | GRU with masked attention |
 | Mohammed Bahamdien | Adversarial autoencoder |
 
-Instructor: Dr. Hammam AlGhamdi. Course: CEAI412 Deep Learning, College of Computer Science and Engineering, University of Jeddah.
+Instructor: Course: CEAI412 Deep Learning, College of Computer Science and Engineering, University of Jeddah.
 
 ## References
 
