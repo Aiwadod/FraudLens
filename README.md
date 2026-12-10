@@ -8,6 +8,8 @@ The benchmark is a **paper-based Heterogeneous Graph Neural Network (HGNN)** tha
 ![Python](https://img.shields.io/badge/Python-3.10+-3776AB?logo=python&logoColor=white)
 ![PyTorch](https://img.shields.io/badge/PyTorch-2.x-EE4C2C?logo=pytorch&logoColor=white)
 
+**Live demo:** <https://aiwadod.github.io/FraudLens/demo/>
+
 > Course project for CEAI412 Deep Learning at the University of Jeddah (Fall 2026).
 
 ---
